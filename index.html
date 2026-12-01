@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VR Live Commuter Traffic | Digitraffic API</title>
+
+    <!-- MapLibre GL CSS (for OpenFreeMap) -->
+    <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+
+    <!-- App Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- External JS Libraries: jQuery, Axios, Chart.js, MapLibre GL JS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+</head>
+<body>
+    <header class="app-header">
+        <div class="container header-content">
+            <div class="logo-area">
+                <span class="badge">LIVE</span>
+                <h1>VR Commuter &amp; Train Schedules</h1>
+            </div>
+            <p class="subtitle">Real-time Finnish railway data powered by Fintraffic Digitraffic API</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Search and filter -->
+        <section class="controls-card" aria-label="Search Controls">
+            <div class="control-group">
+                <label for="station-select">Select Train Station</label>
+                <select id="station-select">
+                    <option value="">Loading stations...</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="custom-search">Custom Filter (Train #, Type, or Station)</label>
+                <input
+                    type="text"
+                    id="custom-search"
+                    placeholder="e.g. IC 23, P, Tampere, HKI..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="control-group button-group">
+                <button id="refresh-btn" type="button" title="Fetch latest live data">
+                    &#x21bb; Refresh Data
+                </button>
+                <button id="toggle-insights-btn" type="button" class="secondary-btn" title="Show or hide map and charts">
+                    Toggle Map &amp; Charts
+                </button>
+            </div>
+        </section>
+
+        <!-- Status and summary bar -->
+        <section class="status-bar">
+            <div id="status-message" class="status-text">Initializing application...</div>
+            <div id="result-count" class="count-badge">0 trains</div>
+        </section>
+
+        <!-- Interactive Map & Live Analytics-->
+        <section id="insights-panel" class="insights-grid" aria-label="Station Map and Analytics">
+            <div class="insight-card map-card">
+                <div class="card-header">
+                    <h2>Station Location</h2>
+                    <span id="station-coords" class="coords-pill">60.1719° N, 24.9414° E</span>
+                </div>
+                <div id="station-map" class="map-canvas"></div>
+            </div>
+
+            <div class="insight-card charts-card">
+                <div class="card-header">
+                    <h2>Live Timetable Insights</h2>
+                    <span class="mini-hint">Updates with filter</span>
+                </div>
+                <div class="charts-stack">
+                    <div class="chart-box">
+                        <h3>Punctuality</h3>
+                        <canvas id="punctuality-chart"></canvas>
+                    </div>
+                    <div class="chart-box">
+                        <h3>Train Categories</h3>
+                        <canvas id="category-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timetable results -->
+        <section class="table-container">
+            <table id="timetable">
+                <thead>
+                    <tr>
+                        <th>Train</th>
+                        <th>Category</th>
+                        <th>Route (Origin &rarr; Destination)</th>
+                        <th>Scheduled Time</th>
+                        <th>Live Estimate</th>
+                        <th>Track</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="timetable-body">
+                    <!-- Rows will be populated dynamically via jQuery -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container">
+            <p>
+                Data source: <a href="https://www.digitraffic.fi/rautatieliikenne/" target="_blank" rel="noopener">Fintraffic / Digitraffic.fi</a> (CC 4.0 BY)
+                &bull; Map: <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
